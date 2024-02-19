@@ -11,4 +11,3 @@ Storage Account and SQL Server are behind Private Endpoints and the public acces
 
 
 
-
