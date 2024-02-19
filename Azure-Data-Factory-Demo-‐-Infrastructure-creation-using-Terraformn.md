@@ -8,3 +8,7 @@ The Azure setup is described in the picture below. The setup imitates connection
 On-premise computer needs Azure VPN Client installed as well as certificates. In the demo, the self-signed certificates are used. 
 
 Storage Account and SQL Server are behind Private Endpoints and the public access is disabled. Private DNS Resolver is used to provide access to private IPs and to enable access for Storage Explorer and SQL Management Studio located in the on-premise computer.
+
+
+
+
