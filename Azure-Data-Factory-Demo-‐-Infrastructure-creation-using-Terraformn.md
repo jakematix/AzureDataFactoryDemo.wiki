@@ -14,9 +14,13 @@ Storage Account and SQL Server are behind Private Endpoints and the public acces
 # Preparations
 The following preparation need to be done to play the demo.
 
+## Service Principal for Terraform
+Terraform expects own Service Principal to create the resources. Service Principal can be created by App Registration in Microsoft Entra ID. Write down the client secret when the App registration is completed. 
+
 ## Windows Environment Variables
 The following Windows Environment variables are expected by the Terraform script.
-* 
+* `$Env:TF_VAR_demo_sub_id`- Azure Subscription Id
+* ``
 
 
 
