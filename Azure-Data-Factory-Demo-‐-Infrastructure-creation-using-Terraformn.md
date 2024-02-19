@@ -20,7 +20,15 @@ Terraform expects own Service Principal to create the resources. Service Princip
 ## Windows Environment Variables
 The following Windows Environment variables are expected by the Terraform script.
 * `$Env:TF_VAR_demo_sub_id`- Azure Subscription Id
-* ``
+* `$Env:TF_VAR_demo_client_id` - Service Principal Client id
+* `$Env:TF_VAR_demo_object_id` - Service Principal Object id
+* `$Env:TF_VAR_demo_tenant_id` - Service Principal Tenant id
+* `$Env:TF_VAR_demo_client_secret` - Service Principal Client secret (can be seen in app registration phase)
+* `$Env:TF_VAR_sql_db_username` - SQL Server username (SA authentication is used in this demo. Password is generated in the process and stored to Azure Key Vault
+
+## User computer preparations
+Since user computer plays a role of computer in on-premise network, the following preparations need to be done.
+
 
 
 
