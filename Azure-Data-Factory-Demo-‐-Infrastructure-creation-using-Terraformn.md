@@ -9,5 +9,14 @@ On-premise computer needs Azure VPN Client installed as well as certificates. In
 
 Storage Account and SQL Server are behind Private Endpoints and the public access is disabled. Private DNS Resolver is used to provide access to private IPs and to enable access for Storage Explorer and SQL Management Studio located in the on-premise computer.
 
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/datafactorydemo.png)
+
+# Preparations
+The following preparation need to be done to play the demo.
+
+## Windows Environment Variables
+The following Windows Environment variables are expected by the Terraform script.
+* 
+
 
 
