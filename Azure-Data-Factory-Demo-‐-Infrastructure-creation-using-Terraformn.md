@@ -7,7 +7,7 @@ The Azure setup is described in the picture below. The setup imitates connection
 
 On-premise computer needs Azure VPN Client installed as well as certificates. In the demo, the self-signed certificates are used. 
 
-Storage Account and SQL Server are behind Private Endpoints and the public access is disabled. Private DNS Resolver is used to provide access to private IPs and to enable access for Storage Explorer and SQL Management Studio located in the on-premise computer.
+Storage Account and SQL Server are behind Private Endpoints and the public access is disabled. DNS Private Resolver is used to provide access to private IP addresses and to enable access for Storage Explorer and SQL Management Studio located in the on-premise computer.
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/datafactorydemo.png)
 
@@ -27,7 +27,10 @@ The following Windows Environment variables are expected by the Terraform script
 * `$Env:TF_VAR_sql_db_username` - SQL Server username (SA authentication is used in this demo. Password is generated in the process and stored to Azure Key Vault
 
 ## User computer preparations
-Since user computer plays a role of computer in on-premise network, the following preparations need to be done.
+Since the user computer plays a role of computer in an on-premise network, the following preparations need to be done.
+
+### Create self-signed certificates
+The demo is using self-signed certificates, so you need to create them. You can follow e.g., these instructions to create the certificates [Create self-signed certificates using Windows PowerShell](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-certificates-point-to-site#rootcert) or [Create self-signed certificates using OpenSSL](https://devopscube.com/create-self-signed-certificates-openssl/).
 
 
 
