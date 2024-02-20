@@ -36,7 +36,7 @@ You need to store both certificates to the Windows certification store (User Cer
 
 You need to store the Root Certificate locally as Base-64 Encoded X.509 cer-file. Here are the instructions how to do it [Export certificate CER-file](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-certificates-point-to-site#cer). 
 
-Open the CER-file e.g., in Notepad and copy the string without the header/footer lines and paste it 
+Open the CER-file e.g., in Notepad and copy the string without the header/footer lines and paste it in `vpn_client_configuration` which is part of the resource `azurerm_virtual_network_gateway` in [/VirtualNetworkGateway/main.tf](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/VirtualNetworkGateway/main.tf)
 
 
 
