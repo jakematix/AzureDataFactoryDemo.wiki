@@ -156,6 +156,15 @@ Now you have a connection to the Azure Virtual Network from your "on-premise" co
 ## Check connection to the resources
 You can check that you are able to connect to the resources in Virtual Network using the private IP addresses. Note, that the public access is disabled.
 
+In the PowerShell connection, use `Get-NetIPConfiguration` command to get IP addresses.
+
+```powershell
+PS C:\Git\AzureDataFactoryDemo> Get-NetIPConfiguration
+```
+In the reply, you should see the Virtual Network connection from IP address space 172.16.201.0/24, like below:
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/vnet-in-ipconfig.png)
+
 Use ping in the PowerShell session. You should be able to ping `<storage_account_name>.blob.core.windows.net` and `<sql_server_name>.database.windows.net` from your computer. You can see the storage account and SQL server names in the output provided by the Terraform script as values of `storage_account_name` and `sql_server_name` respectively. Virtual Network address space is 10.0.0.0/16, so you should be able to see something like this:
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/ping-storage.png)
