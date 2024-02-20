@@ -30,7 +30,7 @@ The following Windows Environment variables are expected by the Terraform script
 * `$Env:TF_VAR_demo_object_id` - Service Principal Object id
 * `$Env:TF_VAR_demo_tenant_id` - Service Principal Tenant id
 * `$Env:TF_VAR_demo_client_secret` - Service Principal Client secret (can be seen in app registration phase)
-* `$Env:TF_VAR_sql_db_username` - SQL Server username (SA authentication is used in this demo. Password is generated in the process and stored to Azure Key Vault
+* `$Env:TF_VAR_sql_db_username` - SQL Server username (SA authentication is used in this demo. Password is generated in the process and stored to Azure Key Vault)
 
 ## User computer preparations
 Since the user computer plays a role of computer in an on-premise network, the following preparations need to be done.
