@@ -12,7 +12,7 @@ Storage Account and SQL Server are behind Private Endpoints and the public acces
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/datafactorydemo.png)
 
 # Preparations
-The following preparation need to be done to play the demo.
+The following preparation needs to be done to play the demo. You need to have a valid Azure account subscription. Follow these instructions to create a Azure account [Azure account](https://azure.microsoft.com/en-us/free).
 
 ## Service Principal for Terraform
 Terraform expects own Service Principal to create the resources. Service Principal can be created by App Registration in Microsoft Entra ID. Write down the client secret when the App registration is completed. 
@@ -37,6 +37,19 @@ You need to store both certificates to the Windows certification store (User Cer
 You need to store the Root Certificate locally as Base-64 Encoded X.509 cer-file. Here are the instructions how to do it [Export certificate CER-file](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-certificates-point-to-site#cer). 
 
 Open the CER-file e.g., in Notepad and copy the string without the header/footer lines and paste it in `vpn_client_configuration` which is part of the resource `azurerm_virtual_network_gateway` in [/VirtualNetworkGateway/main.tf](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/VirtualNetworkGateway/main.tf)
+
+### Download VPN Client
+The user computer needs VPN Client. In this demo, Azure VPN Client is used. The client can be downloaded and installed from Microsoft Store using this link [Azure VPN Client](https://apps.microsoft.com/detail/9NP355QT2SQB).
+
+### Clone the repository
+Clone the repository to your computer from [github.com/jakematix/AzureDataFactoryDemo](https://github.com/jakematix/AzureDataFactoryDemo.git).
+
+# Using the Terraform
+In order to play the demo, you need to install Terraform in your computer using these instructions [Install Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli).
+
+
+
+
 
 
 
