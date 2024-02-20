@@ -160,6 +160,15 @@ Use ping in the PowerShell session. You should be able to ping `<storage_account
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/ping-storage.png)
 
+## Approval of the Managed Private Endpoints in Data Factory
+Data Factory is using Managed Private Endpoints to connect to the resources. These needs to be manually approved in order to get them work correctly. 
+
+In Azure Portal browse to the Private Link Center, click "Pending connections" and select all the connections in the list. Then click "Approve". It takes a couple of minutes to approve the connections.
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/managed-pe-approvals.png)
+
+
+
 
 
 
