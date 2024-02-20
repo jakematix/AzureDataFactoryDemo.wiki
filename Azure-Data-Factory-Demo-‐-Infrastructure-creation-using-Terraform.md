@@ -79,6 +79,11 @@ EOF
 ### Download VPN Client
 The user computer needs VPN Client. In this demo, Azure VPN Client is used. The client can be downloaded and installed from Microsoft Store using this link [Azure VPN Client](https://apps.microsoft.com/detail/9NP355QT2SQB).
 
+### Download and install the storage and SQL tools
+In order to access the Storage Account and create blobs and files, you need to download and install Azure Storage Explorer. To access the SQL Server and create databases etc., you need to download and install SQL Server Management Studio (SMSS). Use the following links for installation:
+
+[Azure Storage Explorer](https://azure.microsoft.com/en-us/products/storage/storage-explorer)<br>
+[SQL Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16)
 
 # Using the Terraform
 
