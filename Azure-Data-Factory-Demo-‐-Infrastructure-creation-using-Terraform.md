@@ -29,6 +29,9 @@ The following Windows Environment variables are expected by the Terraform script
 ## User computer preparations
 Since the user computer plays a role of computer in an on-premise network, the following preparations need to be done.
 
+### Clone the repository
+Clone the repository to your computer from [github.com/jakematix/AzureDataFactoryDemo](https://github.com/jakematix/AzureDataFactoryDemo.git).
+
 ### Create self-signed certificates
 The demo is using self-signed certificates, so you need to create them. You can follow e.g., these instructions to create the certificates [Create self-signed certificates using Windows PowerShell](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-certificates-point-to-site#rootcert) or [Create self-signed certificates using OpenSSL](https://devopscube.com/create-self-signed-certificates-openssl/).
 
@@ -41,8 +44,6 @@ Open the CER-file e.g., in Notepad and copy the string without the header/footer
 ### Download VPN Client
 The user computer needs VPN Client. In this demo, Azure VPN Client is used. The client can be downloaded and installed from Microsoft Store using this link [Azure VPN Client](https://apps.microsoft.com/detail/9NP355QT2SQB).
 
-### Clone the repository
-Clone the repository to your computer from [github.com/jakematix/AzureDataFactoryDemo](https://github.com/jakematix/AzureDataFactoryDemo.git).
 
 # Using the Terraform
 In order to play the demo, you need to install Terraform in your computer using these instructions [Install Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli).
