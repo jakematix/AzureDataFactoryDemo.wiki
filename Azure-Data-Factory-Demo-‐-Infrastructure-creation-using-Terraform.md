@@ -14,6 +14,9 @@ Storage Account and SQL Server are behind Private Endpoints and the public acces
 # Preparations
 The following preparation needs to be done to play the demo. You need to have a valid Azure account subscription. Follow these instructions to create an Azure account [Azure account](https://azure.microsoft.com/en-us/free).
 
+## Install Terraform
+In order to play the demo, you need to install Terraform in your computer using these instructions [Install Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli).
+
 ## Clone the repository
 Clone the repository to your computer from [github.com/jakematix/AzureDataFactoryDemo](https://github.com/jakematix/AzureDataFactoryDemo.git).
 
@@ -46,18 +49,33 @@ The user computer needs VPN Client. In this demo, Azure VPN Client is used. The 
 
 
 # Using the Terraform
-In order to play the demo, you need to install Terraform in your computer using these instructions [Install Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli).
+
+Default Azure Region and demo environment names have been defined in `terraform.tfvars`. Default Azure Region is "East US" and environment name is "DataFactoryDemo".<br>
+```terraform
+env_name     = "DataFactoryDemo"
+azure_region = "East US"
+```
+
 
 After installation and preparations described in the previous chapter, open Windows PowerShell and browse to the folder where you cloned the repository. In the command line, execute<br>
-`PS C:\Git\AzureDataFactoryDemo> terraform init`<br>
+```powershell
+PS C:\Git\AzureDataFactoryDemo> terraform init
+```
 
 When the initialization is completed, create Terraform plan to check that all things are set correctly.<br>
-`PS C:\Git\AzureDataFactoryDemo> terraform plan -out=tfplan`<br>
+```powershell
+PS C:\Git\AzureDataFactoryDemo> terraform plan -out=tfplan
+```
 
 If you do not get any error messages, proceed to apply the script.<br>
-`PS C:\Git\AzureDataFactoryDemo> terraform apply tfplan`<br>
+```powershell
+PS C:\Git\AzureDataFactoryDemo> terraform apply tfplan
+```
 
 It can take up to 30 minutes to create the infrastructure. Virtual Network Gateway and Private Endpoint creations take lots of time.
+
+# Validating the results
+When the infrastructure has been created, open the Azure Portal
 
 
 
