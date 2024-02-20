@@ -32,6 +32,15 @@ Since the user computer plays a role of computer in an on-premise network, the f
 ### Create self-signed certificates
 The demo is using self-signed certificates, so you need to create them. You can follow e.g., these instructions to create the certificates [Create self-signed certificates using Windows PowerShell](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-certificates-point-to-site#rootcert) or [Create self-signed certificates using OpenSSL](https://devopscube.com/create-self-signed-certificates-openssl/).
 
+You need to store both certificates to the Windows certification store (User Certificates) using `certmgr`. If you are following the instructions above using Windows PowerShell, the script stores them as part of the certificate creation.
+
+You need to store the Root Certificate locally as Base-64 Encoded X.509 cer-file. Here are the instructions how to do it [Export certificate CER-file](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-certificates-point-to-site#cer). 
+
+Open the CER-file e.g., in Notepad and copy the string without the header/footer lines and paste it 
+
+
+
+
 
 
 
