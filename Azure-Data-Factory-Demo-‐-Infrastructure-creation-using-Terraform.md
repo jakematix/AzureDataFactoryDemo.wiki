@@ -47,6 +47,18 @@ Clone the repository to your computer from [github.com/jakematix/AzureDataFactor
 # Using the Terraform
 In order to play the demo, you need to install Terraform in your computer using these instructions [Install Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli).
 
+After installation and preparations described in the previous chapter, open Windows PowerShell and browse to the folder where you cloned the repository. In the command line, execute<br>
+`PS C:\Git\AzureDataFactoryDemo> terraform init`<br>
+
+When the initialization is completed, create Terraform plan to check that all things are set correctly.<br>
+`PS C:\Git\AzureDataFactoryDemo> terraform plan -out=tfplan`<br>
+
+If you do not get any error messages, proceed to apply the script.<br>
+`PS C:\Git\AzureDataFactoryDemo> terraform apply tfplan`<br>
+
+It can take up to 30 minutes to create the infrastructure. Virtual Network Gateway and Private Endpoint creations take lots of time.
+
+
 
 
 
