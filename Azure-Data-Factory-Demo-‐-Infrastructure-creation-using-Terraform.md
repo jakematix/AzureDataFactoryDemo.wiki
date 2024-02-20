@@ -138,8 +138,15 @@ Open Azure VPN Client and import the configuration.
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/azure-vpn-client-import.png)
 
-The configuration window is opened. In Client Authentication, select Authentication Type as "Certificate" and select the name of private self-signed certification (that you created in step 
+The configuration window is opened. In Client Authentication, select Authentication Type as "Certificate" and select the name of private self-signed certificate (that you created in step [Create self-signed certificates](https://github.com/jakematix/AzureDataFactoryDemo/wiki/Azure-Data-Factory-Demo-%E2%80%90-Infrastructure-creation-using-Terraform#create-self-signed-certificates)) - like in the example named as `P2SChildCert` and click "Save".
 
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/azure-vpn-client-setup.png)
+
+Click "Connect" and after that the client should connect the Virtual Network Gateway and you should see the VPN IP Address (your computer IP address in virtual private network - like 172.16.201.2) and DNS Address that you earlier configured in the configuration XML-file (10.0.1.36).
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/azure-vpn-client-addresses.png)
+
+ 
 
 
 
