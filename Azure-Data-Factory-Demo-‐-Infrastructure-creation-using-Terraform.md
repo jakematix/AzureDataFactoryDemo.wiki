@@ -124,7 +124,7 @@ Extract the script file and browse to the folder `\AzureVPN` and open the file n
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/azure-vpn-client-config.png)
 
-Copy the value of output named `dns_inbound_endpoint` to the value of `dnsserver` in the XML-file (like address 10.0.1.36 in this exmaple).
+Copy the value of output named `dns_inbound_endpoint` to the value of `dnsserver` in the XML-file (like address 10.0.1.36 in this exmaple) and save the file.
 
 ```xml
 <clientconfig>
@@ -133,6 +133,12 @@ Copy the value of output named `dns_inbound_endpoint` to the value of `dnsserver
    </dnsservers>
 </clientconfig>
 ```
+
+Open Azure VPN Client and import the configuration.
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/azure-vpn-client-import.png)
+
+The configuration window is opened. In Client Authentication, select Authentication Type as "Certificate" and select the name of private self-signed certification (that you created in step 
 
 
 
