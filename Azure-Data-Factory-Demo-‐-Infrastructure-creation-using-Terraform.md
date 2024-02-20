@@ -12,7 +12,10 @@ Storage Account and SQL Server are behind Private Endpoints and the public acces
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/datafactorydemo.png)
 
 # Preparations
-The following preparation needs to be done to play the demo. You need to have a valid Azure account subscription. Follow these instructions to create a Azure account [Azure account](https://azure.microsoft.com/en-us/free).
+The following preparation needs to be done to play the demo. You need to have a valid Azure account subscription. Follow these instructions to create an Azure account [Azure account](https://azure.microsoft.com/en-us/free).
+
+## Clone the repository
+Clone the repository to your computer from [github.com/jakematix/AzureDataFactoryDemo](https://github.com/jakematix/AzureDataFactoryDemo.git).
 
 ## Service Principal for Terraform
 Terraform expects own Service Principal to create the resources. Service Principal can be created by App Registration in Microsoft Entra ID. Write down the client secret when the App registration is completed. 
@@ -28,9 +31,6 @@ The following Windows Environment variables are expected by the Terraform script
 
 ## User computer preparations
 Since the user computer plays a role of computer in an on-premise network, the following preparations need to be done.
-
-### Clone the repository
-Clone the repository to your computer from [github.com/jakematix/AzureDataFactoryDemo](https://github.com/jakematix/AzureDataFactoryDemo.git).
 
 ### Create self-signed certificates
 The demo is using self-signed certificates, so you need to create them. You can follow e.g., these instructions to create the certificates [Create self-signed certificates using Windows PowerShell](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-certificates-point-to-site#rootcert) or [Create self-signed certificates using OpenSSL](https://devopscube.com/create-self-signed-certificates-openssl/).
