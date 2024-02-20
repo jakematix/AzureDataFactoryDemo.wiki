@@ -42,7 +42,39 @@ You need to store both certificates to the Windows certification store (User Cer
 
 You need to store the Root Certificate locally as Base-64 Encoded X.509 cer-file. Here are the instructions how to do it [Export certificate CER-file](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-certificates-point-to-site#cer). 
 
-Open the CER-file e.g., in Notepad and copy the string without the header/footer lines and paste it in `vpn_client_configuration` which is part of the resource `azurerm_virtual_network_gateway` in [/VirtualNetworkGateway/main.tf](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/VirtualNetworkGateway/main.tf)
+Open the CER-file e.g., in Notepad and copy the string without the header/footer lines and paste it in `vpn_client_configuration` which is part of the resource `azurerm_virtual_network_gateway` in [/VirtualNetworkGateway/main.tf](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/VirtualNetworkGateway/main.tf). Replace the content of `public_cert_data` with the content of the CER-file.
+
+```terraform
+vpn_client_configuration {
+    address_space        = [var.p2s_address_pool]
+    vpn_auth_types       = ["Certificate"]
+    vpn_client_protocols = ["IkeV2", "OpenVPN"]
+
+    root_certificate {
+      name = "P2S-Root-CA"
+
+      public_cert_data = <<EOF
+MIIC5zCCAc+gAwIBAgIQcin1We2QLY5EH2Ysq/zzNjANBgkqhkiG9w0BAQsFADAW
+MRQwEgYDVQQDDAtQMlNSb290Q2VydDAeFw0yNDAyMTExMTU4NDNaFw0yNjAyMTEx
+MjA4MTJaMBYxFDASBgNVBAMMC1AyU1Jvb3RDZXJ0MIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAxN8Z+JqDmKc9cN+kAuKI53DHfc1quX2WbuPFgpZyG/M0
+++cP7wI1y82YA+rHKELM/WV2Kzj1e1MNyCL0/3T7T/P4NHNsBZGiwARpdUouPGgC
+XuVrCpSE4N6HBv1PSazUX1SrvTi5KKc9LJYKNE6FYRXf5xO9eGlHzGzTt6et5zo1
+6TiXS/QeEKUnFASOuj6laszHlh+8huyrk/XKwapxymydb+ceClG774ZagSVLLQBi
+wV6zOn6+hRFvccebKnrlhDTXP/2uKSq0Fv+6QUC7G6UokDiUU0jLPT3nsTNez3dO
+R6wfGCaHz/39VeErsFioN13E/t96CVra7fsT+z1pWQIDAQABozEwLzAOBgNVHQ8B
+Af8EBAMCAgQwHQYDVR0OBBYEFPqTCOjpJSSPLJNiAr8h5FRtSnEAMA0GCSqGSIb3
+DQEBCwUAA4IBAQCp8ytXdkIkbLymyRKzbakVIvaCOWtROGEFKzL+l+HMDquQJpm1
+ol/oxXDgPINx7F/jNeqgGrc0kc23mPNIzt65od3TzwDtoW8EnQPQIJvD8BVeW4mv
+w94PRhMfD4BPxxWFBMQdN05VSNMSWyPxyDApy6cnAtMQaGLdalO80Kgybjsx0aNr
+1tObLViVVtjmnaPED40CUJDkL//0RHxfDHMk0gr4Jol4zse0seKPJjpt/UE8LxMY
+Zi8aPvBLtnZ8/zM5aYhpxGPmnJ/Yhhm9bAF/J3WFgjIuV4c+HDXa0qZBsC6ZFSuG
+OHOgIDrg8GtdNUWDm01SlG0h9kIGlhd1AahG
+EOF
+
+    }
+  }
+```
 
 ### Download VPN Client
 The user computer needs VPN Client. In this demo, Azure VPN Client is used. The client can be downloaded and installed from Microsoft Store using this link [Azure VPN Client](https://apps.microsoft.com/detail/9NP355QT2SQB).
@@ -55,7 +87,7 @@ Default Azure Region and demo environment names have been defined in `terraform.
 env_name     = "DataFactoryDemo"
 azure_region = "East US"
 ```
-
+Variable `env_name` is used as the constructor in Azure resource names. E.g., the Resource Group name is constructed as `<env_name>RG` (like `DataFactoryDemoRG`). 
 
 After installation and preparations described in the previous chapter, open Windows PowerShell and browse to the folder where you cloned the repository. In the command line, execute<br>
 ```powershell
@@ -74,8 +106,39 @@ PS C:\Git\AzureDataFactoryDemo> terraform apply tfplan
 
 It can take up to 30 minutes to create the infrastructure. Virtual Network Gateway and Private Endpoint creations take lots of time.
 
-# Validating the results
-When the infrastructure has been created, open the Azure Portal
+# Validating the results and afterwork
+When the infrastructure has been created, open the Azure Portal and browse to the created Resource Group (like `DataFactoryDemoRG` by default). You should see something like this:
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/azure-resources-created.png)
+
+Terraform script outputs the following data to the PowerShell command line 
+
+## Configure Azure VPN Client
+You need to configure Azure VPN Client to access the Virtual Network. Since there are no DNS server in the "on-premise" network, the VPN Client needs to be configured with the address of DNS Private Resolver Inbound Endpoint as the workaround.
+
+In Azure Portal navigate to Virtual Network Gateway named as `VNetGW` and select Point-to-Site configuration. Click "Download VPN Client". The client configuration is downloaded as the zip-file named `VNetGW.zip`.
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/download-vpn-client.png)
+
+Extract the script file and browse to the folder `\AzureVPN` and open the file named `azurevpnconfig.xml` using e.g., Visual Studio Code or Notepad or other favorite editor. 
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/azure-vpn-client-config.png)
+
+Copy the value of output named `dns_inbound_endpoint` to the value of `dnsserver` in the XML-file (like address 10.0.1.36 in this exmaple).
+
+```xml
+<clientconfig>
+   <dnsservers>
+      <dnsserver>10.0.1.36</dnsserver>
+   </dnsservers>
+</clientconfig>
+```
+
+
+
+
+
+
 
 
 
