@@ -132,9 +132,9 @@ dns_inbound_endpoint = tolist([
 ])
 rg_name = "DataFactoryDemoRG"
 sql_secret_key_connectionstring = "sqlconnectionstring"
-sql_secret_key_pwd = "datafactorydemo2sqlpwd"
-sql_server_name = "datafactorydemo2sqlserver"
-storage_account_name = "datafactorydemo2hwfub"
+sql_secret_key_pwd = "datafactorydemosqlpwd"
+sql_server_name = "datafactorydemosqlserver"
+storage_account_name = "datafactorydemohwfub"
 PS C:\Git\AzureDataFactoryDemo> 
 ```
 You will value of `dns_inbound_endpoint.private_ip_address` in the next phase when configuring Azure VPN Client.
@@ -187,9 +187,20 @@ In the reply, you should see the Virtual Network connection from IP address spac
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/vnet-in-ipconfig.png)
 
-Use ping in the PowerShell session. You should be able to ping `<storage_account_name>.blob.core.windows.net` and `<sql_server_name>.database.windows.net` from your computer. You can see the storage account and SQL server names in the output provided by the Terraform script as values of `storage_account_name` and `sql_server_name` respectively. Virtual Network address space is 10.0.0.0/16, so you should be able to see something like this:
+Use ping in the PowerShell session. You should be able to ping `<storage_account_name>.blob.core.windows.net` and `<sql_server_name>.database.windows.net` from your computer. You can see the storage account and SQL server names in the output provided by the Terraform script as values of `storage_account_name` and `sql_server_name` respectively. Virtual Network address space is 10.0.0.0/16, so you should be able to see something like below (Storage Account private IP address is 10.0.0.4) via the Private Endpoint (..privatelink.blob.core.windows.net).
 
-![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/ping-storage.png)
+```powershell
+PS C:\Git\AzureDataFactoryDemo> ping datafactorydemohwfub.blob.core.windows.net
+
+Pinging datafactorydemohwfub.privatelink.blob.core.windows.net [10.0.0.4] with 32 bytes of data:
+```
+Check that also SQL server is accessible using its private IP Address (10.0.0.5) in the example and shows "privatelink" indicating the Private Endpoint connection.
+
+```powershell
+PS C:\Git\AzureDataFactoryDemo> ping datafactorydemosqlserver.database.windows.net
+
+Pinging datafactorydemosqlserver.privatelink.database.windows.net [10.0.0.5] with 32 bytes of data:
+```
 
 ## Approval of the Managed Private Endpoints in Data Factory
 Data Factory is using Managed Private Endpoints to connect to the resources. These needs to be manually approved in order to get them work correctly. 
@@ -197,6 +208,40 @@ Data Factory is using Managed Private Endpoints to connect to the resources. The
 In Azure Portal browse to the Private Link Center, click "Pending connections" and select all the connections in the list. Then click "Approve". It takes a couple of minutes to approve the connections.
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/managed-pe-approvals.png)
+
+# Playing with the demo
+Now everything should be in place as infrastructure point of view. Let's do something with the demo.
+
+## Connect to the Storage Account
+Open Azure Storage Explorer (that you installed in the preparation phase) in the "on-premise" computer. Ensure, that the VPN Client is connected to the Virtual Network in Azure.
+
+Get first Access Key of the Storage. In this demo you need to use Azure Portal and browse to Storage Account, select Access keys blade and copy the Key.
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-access-key.png)
+
+Open Azure Storage Explorer, select "Connect to Azure resources" and in Select Resource window select "Storage account or service" option. 
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-connect.png)
+
+In Select Connection Method tab check "Account name and key" option and click Next.
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-connection-method.png)
+
+In Select Connection Info tab, give some name to be displayed in the Storage Explorer, give the Storage Account name and Account key. Click Next.
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-connection-info.png)
+
+Now, go ahead and create a new blob and name it as "source".
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-create-blob.png)
+
+Next, upload `GlobalLandTemperatures.csv` that is located in the `.\data` folder in the Git repository.
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-upload-file.png)
+
+
+
+
 
 
 
