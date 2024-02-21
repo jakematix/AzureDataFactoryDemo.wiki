@@ -290,7 +290,7 @@ So, now you can open SQL Server Management Studio and login using SQL Authentica
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/sql-server-login.png)
 
-Create a new SQL table using the SQL query in [.\configdata\table.sql](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/configdata/table.sql) located in the Git repository. Copy and paste the query in SQL Server Management Studio.
+Create a new SQL table using the SQL query in [.\configdata\table.sql](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/configdata/table.sql) located in the Git repository. Copy and paste the query in SQL Server Management Studio and click Execute.
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/sql-server-table-creation.png)
 
