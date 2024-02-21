@@ -215,27 +215,37 @@ Now everything should be in place as infrastructure point of view. Let's do some
 ## Connect to the Storage Account
 Open Azure Storage Explorer (that you installed in the preparation phase) in the "on-premise" computer. Ensure, that the VPN Client is connected to the Virtual Network in Azure.
 
-Get first Access Key of the Storage. In this demo you need to use Azure Portal and browse to Storage Account, select Access keys blade and copy the Key.
+Get first Access Key of the Storage. In this demo you need to use Azure Portal and browse to Storage Account, select Access keys blade and copy the Key.<br>
+
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-access-key.png)
 
-Open Azure Storage Explorer, select "Connect to Azure resources" and in Select Resource window select "Storage account or service" option. 
+Open Azure Storage Explorer, select "Connect to Azure resources" and in Select Resource window select "Storage account or service" option.<br> 
+
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-connect.png)
 
-In Select Connection Method tab check "Account name and key" option and click Next.
+
+In Select Connection Method tab check "Account name and key" option and click Next.<br>
+
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-connection-method.png)
 
-In Select Connection Info tab, give some name to be displayed in the Storage Explorer, give the Storage Account name and Account key. Click Next.
+
+In Select Connection Info tab, give some name to be displayed in the Storage Explorer, give the Storage Account name and Account key. Click Next.<br>
+
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-connection-info.png)
 
-Now, go ahead and create a new blob and name it as "source".
+
+Now, go ahead and create a new blob and name it as "source".<br>
+
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-create-blob.png)
 
-Next, upload `GlobalLandTemperatures.csv` that is located in the `.\data` folder in the Git repository.
+
+Next, upload `GlobalLandTemperatures.csv` that is located in the `.\data` folder in the Git repository.<br>
+
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-upload-file.png)
 
