@@ -9,6 +9,8 @@ On-premise computer needs Azure VPN Client installed as well as certificates. In
 
 Storage Account and SQL Server are behind Private Endpoints and the public access is disabled. DNS Private Resolver is used to provide access to private IP addresses and to enable access for Storage Explorer and SQL Management Studio located in the on-premise computer.
 
+Note, that the "on-premise" network does not contain any DNS server. The conditional forwarding rules should be configured to forward traffic to DNS Private Resolver address, but in the demo this has been handled by adding the Inbound Endpoint address of the DNS Private Resolver as DNS address in Azure VPN Client configuration. There are instruction in this wiki, how it can be done. 
+
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/datafactorydemo.png)
 
 # Preparations
