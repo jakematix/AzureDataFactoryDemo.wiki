@@ -247,7 +247,11 @@ Now, go ahead and create a new blob and name it as "source".<br>
 Next, upload `GlobalLandTemperatures.csv` that is located in the `.\data` folder in the Git repository.<br>
 
 
-![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-upload-file.png)
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-upload-file.png)<br>
+
+It takes couple of minutes to upload the file, but eventually the Storage Explorer shows that the file is in the Blob.
+
+![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/storage-explorer-file-in-blob.png)<br>
 
 
 
