@@ -116,7 +116,29 @@ When the infrastructure has been created, open the Azure Portal and browse to th
 
 ![](https://github.com/jakematix/AzureDataFactoryDemo/blob/main/pictures/azure-resources-created.png)
 
-Terraform script outputs the following data to the PowerShell command line 
+Terraform script outputs the following data to the PowerShell command line
+
+```powershell
+Apply complete! Resources: 38 added, 4 changed, 3 destroyed.
+
+Outputs:
+
+dns_inbound_endpoint = tolist([
+  {
+    "private_ip_address" = "10.0.1.36"
+    "private_ip_allocation_method" = "Dynamic"
+    "subnet_id" = "/subscriptions/13e.........99a/resourceGroups/DataFactoryDemo2RG/providers/Microsoft.Network/virtualNetworks/VNet/subnets/InboundDNS"
+  },
+])
+rg_name = "DataFactoryDemoRG"
+sql_secret_key_connectionstring = "sqlconnectionstring"
+sql_secret_key_pwd = "datafactorydemo2sqlpwd"
+sql_server_name = "datafactorydemo2sqlserver"
+storage_account_name = "datafactorydemo2hwfub"
+PS C:\Git\AzureDataFactoryDemo> 
+```
+You will value of `dns_inbound_endpoint.private_ip_address` in the next phase when configuring Azure VPN Client.
+If e.g., Storage Account connection string and SQL server password is needed, they are stored in Azure Key Vault and the secret names are in `sql_secret_key_connectionstring` and `sql_secret_key_pwd` respectively. Storage Account name, that is used when connecting in to account later using Azure Storage Explorer, can be seen as value of `storage_account_name`.
 
 ## Configure Azure VPN Client
 You need to configure Azure VPN Client to access the Virtual Network. Since there are no DNS server in the "on-premise" network, the VPN Client needs to be configured with the address of DNS Private Resolver Inbound Endpoint as the workaround.
